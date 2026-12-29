@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "doseclick",
+  "version": "0.1.0+26.4.1",
+  "name": "DoseClick",
+  "description": "Hold a key and click an item in a menu to click every matching item in that menu, one at a time.",
+  "authors": [
+    "Pxiry"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.doseclick.DoseClickClient"
+    ]
+  },
+  "mixins": [
+    "doseclick.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

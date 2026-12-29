@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.doseclick.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "HandledScreenAccessor",
+    "HandledScreenMixin",
+    "MouseAccessor",
+    "MouseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
