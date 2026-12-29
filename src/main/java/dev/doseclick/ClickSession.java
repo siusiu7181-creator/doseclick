@@ -157,8 +157,8 @@ public final class ClickSession {
         HandledScreenAccessor bounds = (HandledScreenAccessor)screen;
         toX = (double)(bounds.doseclick$getX() + ClickSession.target.x + 8) + ClickSession.spread();
         toY = (double)(bounds.doseclick$getY() + ClickSession.target.y + 8) + ClickSession.spread();
-        fromX = client.mouseHandler.xpos() * (double)window.getGuiScaledWidth() / (double)window.getScreenWidth();
-        fromY = client.mouseHandler.ypos() * (double)window.getGuiScaledHeight() / (double)window.getScreenHeight();
+        fromX = ((MouseAccessor)client.mouseHandler).doseclick$getX() * (double)window.getGuiScaledWidth() / (double)window.getScreenWidth();
+        fromY = ((MouseAccessor)client.mouseHandler).doseclick$getY() * (double)window.getGuiScaledHeight() / (double)window.getScreenHeight();
         moveStart = now;
         moveDuration = ClickSession.vary(ClickConfig.INSTANCE.moveMs);
         arrived = false;
@@ -167,7 +167,7 @@ public final class ClickSession {
     }
 
     private static void move(AbstractContainerMenu handler, long now) {
-        double t = moveDuration <= 0L ? 1.0 : Mth.clamp((double)((double)(now - moveStart) / (double)moveDuration), (double)0.0, (double)1.0);
+        double t = moveDuration <= 0L ? 1.0 : Math.clamp((double)((double)(now - moveStart) / (double)moveDuration), (double)0.0, (double)1.0);
         double eased = 1.0 - Math.pow(1.0 - t, 3.0);
         ClickSession.place(Mth.lerp((double)eased, (double)fromX, (double)toX), Mth.lerp((double)eased, (double)fromY, (double)toY));
         if (t < 1.0) {

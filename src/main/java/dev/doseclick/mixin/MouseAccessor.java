@@ -11,4 +11,10 @@ public interface MouseAccessor {
 
     @Accessor("ypos")
     void doseclick$setY(double y);
+
+    @Accessor("xpos")
+    double doseclick$getX();
+
+    @Accessor("ypos")
+    double doseclick$getY();
 }

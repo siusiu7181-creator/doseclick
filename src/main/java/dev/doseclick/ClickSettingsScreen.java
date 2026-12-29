@@ -6,7 +6,6 @@ import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public class ClickSettingsScreen extends Screen {
     public ClickSettingsScreen() {
@@ -49,7 +48,7 @@ public class ClickSettingsScreen extends Screen {
         private final IntConsumer setter;
 
         Slider(int x, int y, String name, int current, int min, int max, int step, IntConsumer setter) {
-            super(x, y, 220, 20, Component.empty(), Mth.clamp((double) (current - min) / (max - min), 0.0, 1.0));
+            super(x, y, 220, 20, Component.empty(), Math.clamp((double) (current - min) / (max - min), 0.0, 1.0));
             this.name = name;
             this.min = min;
             this.max = max;
